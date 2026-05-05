@@ -5,13 +5,13 @@ use crate::file_ops;
 pub fn show(ctx: &egui::Context, app: &mut Notepad) {
     egui::TopBottomPanel::top("menu_bar").show(ctx, |ui| {
         egui::menu::bar(ui, |ui| {
-            arquivo_menu(ui, app);
+            arquivo_menu(ctx, ui, app);
             editar_menu(ui);
         });
     });
 }
 
-fn arquivo_menu(ui: &mut egui::Ui, app: &mut Notepad) {
+fn arquivo_menu(ctx: &egui::Context, ui: &mut egui::Ui, app: &mut Notepad) {
     ui.menu_button("Arquivo", |ui| {
         if ui.button("Novo").clicked() {
             file_ops::new_file(app);
@@ -31,7 +31,8 @@ fn arquivo_menu(ui: &mut egui::Ui, app: &mut Notepad) {
         }
         ui.separator();
         if ui.button("Sair").clicked() {
-            std::process::exit(0);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            ui.close_menu();
         }
     });
 }
